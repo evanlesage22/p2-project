@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<h1>Available Tasks</h1>
+<p>Browse tasks below. Enter your email to volunteer for any task.</p>
+
+<% if (tasks.length === 0) { %>
+  <p class="empty">No tasks available right now. Check back later.</p>
+<% } else { %>
+  <div class="task-list">
+    <% tasks.forEach(task => { %>
+      <div class="card">
+        <h2><%= task.title %></h2>
+        <p><%= task.description %></p>
+        <small>Posted by: <%= task.owner.username %></small>
+
+        <form action="/volunteer/subscribe" method="POST" class="subscribe-form">
+          <input type="hidden" name="taskId" value="<%= task._id %>" />
+          <input
+            type="email"
+            name="identifier"
+            placeholder="Your email address"
+            required
+            class="input-email"
+          />
+          <button type="submit" class="btn btn-primary">Volunteer</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

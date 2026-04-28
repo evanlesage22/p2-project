@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<h1>Volunteer Statistics</h1>
+<p>Current volunteer counts for all active tasks.</p>
+
+<% if (stats.length === 0) { %>
+  <p class="empty">No active tasks at this time.</p>
+<% } else { %>
+  <table class="stats-table">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Description</th>
+        <th>Volunteers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% stats.forEach(s => { %>
+        <tr>
+          <td><strong><%= s.title %></strong></td>
+          <td><%= s.description %></td>
+          <td class="count"><%= s.count %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>

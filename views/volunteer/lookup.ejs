@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+
+<div class="form-container">
+  <h1>Look Up My Subscriptions</h1>
+  <p>Enter the email you used when volunteering to see your current subscriptions.</p>
+  <form action="/volunteer/subscriptions" method="GET">
+    <label>Your Email / Identifier
+      <input type="email" name="identifier" required autofocus placeholder="you@example.com" />
+    </label>
+    <button type="submit" class="btn btn-primary">Look Up</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

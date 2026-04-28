@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<h1>Subscriptions for <em><%= identifier %></em></h1>
+
+<% if (subscriptions.length === 0) { %>
+  <p class="empty">
+    No active subscriptions found for this identifier.
+    <a href="/">Browse tasks to volunteer.</a>
+  </p>
+<% } else { %>
+  <div class="task-list">
+    <% subscriptions.forEach(s => { %>
+      <div class="card">
+        <h2><%= s.task.title %></h2>
+        <p><%= s.task.description %></p>
+        <span class="badge badge-active">Subscribed</span>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<p><a href="/volunteer/lookup">&larr; Look up a different identifier</a></p>
+<p><a href="/">Browse all tasks</a></p>
+
+<%- include('../partials/footer') %>

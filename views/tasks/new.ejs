@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<div class="form-container">
+  <h1>Create a New Task</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/tasks/new" method="POST">
+    <label>Title
+      <input type="text" name="title" required autofocus maxlength="120" />
+    </label>
+    <label>Description
+      <textarea name="description" required rows="4" maxlength="1000"></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Create Task</button>
+      <a href="/tasks/dashboard" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

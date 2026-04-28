@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+
+<div class="dashboard">
+  <h1>My Tasks</h1>
+
+  <% if (tasks.length === 0) { %>
+    <p class="empty">You have no active tasks. <a href="/tasks/new">Create one!</a></p>
+  <% } else { %>
+  <div class="task-grid">
+    <% tasks.forEach(task => { %>
+      <% const vols = volunteerMap[task._id.toString()] || []; %>
+      <div class="task-card">
+        <div class="task-card-header">
+          <h2><%= task.title %></h2>
+          <span class="vol-badge"><%= vols.length %> volunteer<%= vols.length !== 1 ? 's' : '' %></span>
+        </div>
+        <p class="task-desc"><%= task.description %></p>
+
+        <div class="vol-section">
+          <% if (vols.length === 0) { %>
+            <p class="empty">No volunteers yet.</p>
+          <% } else { %>
+            <ul class="vol-list">
+              <% vols.forEach(v => { %>
+                <li class="vol-item">
+                  <div class="vol-info">
+                    <span class="vol-email"><%= v.identifier %></span>
+                    <span class="vol-date"><%= new Date(v.createdAt).toLocaleDateString() %></span>
+                  </div>
+                  <form action="/tasks/<%= task._id %>/dismiss/<%= v._id %>" method="POST">
+                    <button type="submit" class="btn-dismiss">✕ Dismiss</button>
+                  </form>
+                </li>
+              <% }) %>
+            </ul>
+          <% } %>
+        </div>
+
+        <div class="task-card-footer">
+          <button class="btn-deactivate" onclick="openDeactivateModal('<%= task._id %>', '<%= task.title %>')">
+            Deactivate
+          </button>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <% } %>
+</div>
+
+<!-- Deactivate Modal -->
+<div id="deactivate-modal" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <h2>Deactivate Task</h2>
+    <p>Are you sure you want to deactivate <strong id="modal-task-name"></strong>? Volunteers will no longer see it.</p>
+    <div class="modal-actions">
+      <form id="deactivate-form" method="POST">
+        <button type="submit" class="btn btn-danger">Yes, Deactivate</button>
+      </form>
+      <button class="btn btn-secondary" onclick="closeDeactivateModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openDeactivateModal(taskId, taskTitle) {
+    document.getElementById('modal-task-name').textContent = taskTitle;
+    document.getElementById('deactivate-form').action = '/tasks/' + taskId + '/deactivate';
+    document.getElementById('deactivate-modal').style.display = 'flex';
+  }
+  function closeDeactivateModal() {
+    document.getElementById('deactivate-modal').style.display = 'none';
+  }
+  document.getElementById('deactivate-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeDeactivateModal();
+  });
+</script>
+
+<%- include('../partials/footer') %>
